@@ -2,6 +2,7 @@
 
 namespace Tests\Unit;
 
+use PHPUnit\Framework\Attributes\Test;
 use App\Models\Task;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -11,7 +12,7 @@ class TodoListTest extends TestCase
 {
     use RefreshDatabase;
 
-    /** @test */
+    #[Test]
     public function a_todo_list_can_has_many_tasks()
     {
         $list = $this->createTodoList();
@@ -21,7 +22,7 @@ class TodoListTest extends TestCase
         $this->assertInstanceOf(Task::class, $list->tasks->first());
     }
 
-    /** @test */
+    #[Test]
     public function if_todo_list_is_deleted_then_all_its_task_will_be_deleted()
     {
         $list = $this->createTodoList();

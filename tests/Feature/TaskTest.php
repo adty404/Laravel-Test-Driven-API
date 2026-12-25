@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use PHPUnit\Framework\Attributes\Test;
 use App\Models\Task;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
@@ -11,7 +12,7 @@ class TaskTest extends TestCase
 {
     use RefreshDatabase;
 
-    /** @test */
+    #[Test]
     public function fetch_all_tasks_of_a_todo_list()
     {
         $list = $this->createTodoList();
@@ -26,7 +27,7 @@ class TaskTest extends TestCase
         $this->assertEquals($response[0]['todo_list_id'], $list->id);
     }
 
-    /** @test */
+    #[Test]
     public function store_a_task_for_a_todo_list()
     {
         $list = $this->createTodoList();
@@ -41,7 +42,7 @@ class TaskTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function update_a_task_of_a_todo_list()
     {
         $task = $this->createTask();
@@ -52,7 +53,7 @@ class TaskTest extends TestCase
         $this->assertDatabaseHas('tasks', ['title' => 'updated title']);
     }
 
-    /** @test */
+    #[Test]
     public function delete_a_task_from_database()
     {
         $task = $this->createTask();
