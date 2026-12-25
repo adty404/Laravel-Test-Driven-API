@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use PHPUnit\Framework\Attributes\Test;
 use App\Models\TodoList;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
@@ -19,7 +20,7 @@ class TodoListTest extends TestCase
         $this->list = $this->createTodoList();
     }
 
-    /** @test */
+    #[Test]
     public function fetch_all_todo_list()
     {
         $response = $this->getJson(route('todo-list.index'));
@@ -28,7 +29,7 @@ class TodoListTest extends TestCase
         $this->assertEquals($this->list->name, $response->json()[0]['name']);
     }
 
-    /** @test */
+    #[Test]
     public function fetch_single_todo_list()
     {
         $response = $this->getJson(route('todo-list.show', $this->list->id))
@@ -38,7 +39,7 @@ class TodoListTest extends TestCase
         $this->assertEquals($response['name'], $this->list->name);
     }
 
-    /** @test */
+    #[Test]
     public function store_new_todo_list()
     {
         $list = TodoList::factory()->make();
@@ -50,7 +51,7 @@ class TodoListTest extends TestCase
         $this->assertDatabaseHas('todo_lists', ['name' => $list->name]);
     }
 
-    /** @test */
+    #[Test]
     public function while_storing_todo_list_name_field_is_required()
     {
         $this->withExceptionHandling();
@@ -60,7 +61,7 @@ class TodoListTest extends TestCase
                 ->assertJsonValidationErrors(['name']);
     }
 
-    /** @test */
+    #[Test]
     public function delete_todo_list()
     {
         $this->deleteJson(route('todo-list.destroy',$this->list->id))
@@ -69,7 +70,7 @@ class TodoListTest extends TestCase
         $this->assertDatabaseMissing('todo_lists',['name' => $this->list->name]);
     }
 
-    /** @test */
+    #[Test]
     public function update_todo_list()
     {
         $this->patchJson(route('todo-list.update',$this->list->id),['name' => 'updated name'])
@@ -78,7 +79,7 @@ class TodoListTest extends TestCase
         $this->assertDatabaseHas('todo_lists',['id' => $this->list->id, 'name' => 'updated name']);
     }
 
-    /** @test */
+    #[Test]
     public function while_updating_todo_list_name_field_is_required()
     {
         $this->withExceptionHandling();
